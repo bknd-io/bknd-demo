@@ -7,10 +7,12 @@ import {
    jsonSchema,
    media,
    medium,
+   libsql,
 } from "bknd";
 import { serve, registerLocalMediaAdapter } from "bknd/adapter/node";
 import { secureRandomString } from "bknd/utils";
 import { readFile } from "node:fs/promises";
+import { createClient } from "@libsql/client";
 
 const local = registerLocalMediaAdapter();
 
@@ -56,6 +58,7 @@ const schema = em(
 );
 
 serve({
+   connection: libsql(createClient({ url: ":memory:" })),
    initialConfig: {
       server: {
          mcp: {

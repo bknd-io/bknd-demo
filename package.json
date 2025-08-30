@@ -5,13 +5,15 @@
    "type": "module",
    "scripts": {
       "test": "echo \"Error: no test specified\" && exit 1",
-      "dev": "npx tsx index.js",
-      "dev2": "npx tsx --watch index.js"
+      "dev": "npx tsx --loader=./dev/loader.mjs index.ts",
+      "dev2": "npx tsx --loader=./dev/loader.mjs --watch index.ts"
    },
    "dependencies": {
       "bknd": "^0.17.0"
    },
    "devDependencies": {
-      "@types/node": "^24.3.0"
+      "@libsql/client": "^0.15.14",
+      "@types/node": "^24.3.0",
+      "tsx": "^4.20.5"
    }
 }
