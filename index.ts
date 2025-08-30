@@ -13,6 +13,7 @@ import { serve, registerLocalMediaAdapter } from "bknd/adapter/node";
 import { secureRandomString } from "bknd/utils";
 import { readFile } from "node:fs/promises";
 import { createClient } from "@libsql/client";
+import fixtures from "./fixtures/data.json";
 
 const local = registerLocalMediaAdapter();
 
@@ -25,6 +26,7 @@ const schema = em(
                element: "textarea",
                props: { rows: 4 },
             },
+            hidden: ["table"],
          }),
          active: boolean(),
          tags: jsonSchema({
@@ -88,21 +90,31 @@ serve({
             password: "12345678",
          });
 
-         await ctx.em.mutator("posts").insertMany([
-            {
-               title: "Sample post",
-               active: true,
-               tags: ["one"],
-               users_id: 1,
-            },
-         ]);
-
-         // upload files
          const api = ctx.app.getApi();
-         const file = await readFile(
-            "./fixtures/ahmet-yuksek-FSw9F6FOORw-unsplash.jpg"
-         );
-         await api.media.uploadToEntity("posts", 1, "images", file);
+         for (const [entity, items] of Object.entries(fixtures)) {
+            for (const { _files = [], ...item } of items) {
+               let result: any;
+               if (entity == "users") {
+                  await ctx.app.createUser({
+                     email: (item as any).email,
+                     password: (item as any).password,
+                  });
+               } else {
+                  const res = await ctx.em.mutator(entity).insertOne(item);
+                  result = res.data;
+               }
+
+               for (const { path, reference, ...rest } of _files) {
+                  const file = await readFile(path);
+                  await api.media.uploadToEntity(
+                     entity,
+                     (rest as any).id || result.id,
+                     reference,
+                     file
+                  );
+               }
+            }
+         }
       },
    },
 });

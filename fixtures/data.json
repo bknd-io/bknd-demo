@@ -1,0 +1,33 @@
+{
+   "posts": [
+      {
+         "title": "Sample post",
+         "active": true,
+         "tags": ["one"],
+         "users_id": 1,
+         "_files": [
+            {
+               "path": "fixtures/1.jpg",
+               "reference": "images"
+            },
+            {
+               "path": "fixtures/2.jpg",
+               "reference": "images"
+            }
+         ]
+      }
+   ],
+   "users": [
+      {
+         "email": "john.doe@example.com",
+         "password": "12345678",
+         "_files": [
+            {
+               "path": "fixtures/avatar.jpeg",
+               "reference": "avatar",
+               "id": 1
+            }
+         ]
+      }
+   ]
+}
