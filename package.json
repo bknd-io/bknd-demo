@@ -1,0 +1,17 @@
+{
+   "name": "bknd-demo",
+   "version": "1.0.0",
+   "main": "index.js",
+   "type": "module",
+   "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1",
+      "dev": "npx tsx index.js",
+      "dev2": "npx tsx --watch index.js"
+   },
+   "dependencies": {
+      "bknd": "^0.17.0"
+   },
+   "devDependencies": {
+      "@types/node": "^24.3.0"
+   }
+}
